@@ -52,9 +52,6 @@ CACHES = {
         'LOCATION': os.getenv('REDIS_URL', 'redis://redis:6379/0'),
         'KEY_PREFIX': 'myapi',
         'TIMEOUT': 300,
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
     }
 }
 

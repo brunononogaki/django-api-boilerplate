@@ -20,7 +20,7 @@ A complete, production-ready boilerplate for Django REST Framework APIs with Doc
 
 - **Django 5.2.7** + **Django REST Framework 3.16.1**
 - **PostgreSQL 15** (database)
-- **Redis 7** (cache and sessions)
+- **Redis 7** (cache and sessions - production only)
 - **Nginx** (reverse proxy and static file serving)
 - **JWT Authentication** (token-based authentication)
 - **Docker & Docker Compose** (containerization)
@@ -177,7 +177,7 @@ django-api-boilerplate/
 - Object-level permissions
 
 #### 🎯 Performance
-- Redis cache configured
+- Redis cache configured (production)
 - Gzip compression
 - Optimized static files
 - Health checks

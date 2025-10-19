@@ -9,8 +9,8 @@ echo "🛠️ Starting development environment..."
 echo "📦 Building Docker images..."
 docker compose -f docker-compose.dev.yml build
 
-echo "🗄️ Starting database and redis..."
-docker compose -f docker-compose.dev.yml up -d db redis
+echo "🗄️ Starting database..."
+docker compose -f docker-compose.dev.yml up -d db
 
 echo "⏳ Waiting for database to be ready..."
 sleep 10

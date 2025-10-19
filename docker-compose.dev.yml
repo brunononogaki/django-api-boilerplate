@@ -16,15 +16,6 @@ services:
     networks:
       - backend
 
-  # Redis for caching and sessions
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
-    networks:
-      - backend
-
   # Django Application (Development)
   web:
     build: 
@@ -36,7 +27,6 @@ services:
     environment:
       - DEBUG=1
       - DATABASE_URL=postgresql://myapi_user:myapi_password@db:5432/myapi_dev
-      - REDIS_URL=redis://redis:6379/0
     volumes:
       - .:/app
       - dev_staticfiles:/app/staticfiles
@@ -47,7 +37,6 @@ services:
       - backend
     depends_on:
       - db
-      - redis
     command: python manage.py runserver 0.0.0.0:8000
 
 networks:
