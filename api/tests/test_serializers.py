@@ -147,7 +147,7 @@ class BlogPostSerializerTest(TestCase):
         """Test that serializer includes expected fields"""
         serializer = BlogPostSerializer()
         expected_fields = {
-            'id', 'title', 'content', 'author', 
+            'id', 'title', 'content', 'image', 'image_url', 'author', 
             'created_at', 'updated_at', 'category'
         }
         self.assertEqual(set(serializer.fields.keys()), expected_fields)
@@ -207,3 +207,13 @@ class BlogPostSerializerTest(TestCase):
         # Author and category should remain the same
         self.assertEqual(updated_post.author, self.user)
         self.assertEqual(updated_post.category, self.category)
+    
+    def test_image_url_method(self):
+        """Test get_image_url method"""
+        # Test with no image
+        serializer = BlogPostSerializer(instance=self.blog_post)
+        image_url = serializer.get_image_url(self.blog_post)
+        self.assertIsNone(image_url)
+        
+        # Test with image would require actual file upload, 
+        # which is tested in integration tests

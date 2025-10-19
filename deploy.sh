@@ -28,8 +28,8 @@ sleep 10
 echo "🔄 Running database migrations..."
 docker compose run --rm web python manage.py migrate
 
-echo "👤 Creating superuser (if it doesn't exist)..."
-docker compose run --rm web python manage.py create_superuser_from_env
+echo "👤 Creating/updating superuser..."
+docker compose run --rm web python manage.py create_superuser_from_env --force
 
 echo "📦 Collecting static files..."
 docker compose run --rm web python manage.py collectstatic --noinput

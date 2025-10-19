@@ -165,6 +165,7 @@ django-api-boilerplate/
 
 #### 📊 API Features
 - **Complete CRUD** for BlogPosts and Categories
+- **Image upload support** for blog posts (stored in `/media/blog_images/`)
 - **Advanced filtering** (author, category, text search)
 - **Configurable pagination**
 - **Multi-field ordering**
@@ -241,6 +242,65 @@ GET /api/blogposts/?category=1               # By category
 GET /api/blogposts/?search=django            # Text search
 GET /api/blogposts/?ordering=-updated_at     # Ordering
 GET /api/blogposts/?page=2                   # Pagination
+```
+
+### 🖼️ Image Upload
+
+#### Creating a post with image
+```bash
+# Using curl with multipart/form-data
+curl -X POST http://localhost:8000/api/v1/blogposts/ \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -F "title=My Post with Image" \
+  -F "content=This post has an image attached" \
+  -F "image=@/path/to/your/image.jpg"
+```
+
+#### Response with image
+```json
+{
+  "id": "uuid-here",
+  "title": "My Post with Image",
+  "content": "This post has an image attached",
+  "image": "/media/blog_images/2025/10/19/uuid-filename.jpg",
+  "image_url": "http://localhost:8000/media/blog_images/2025/10/19/uuid-filename.jpg",
+  "author": {"id": "uuid", "username": "author"},
+  "category": null,
+  "created_at": "2025-10-19T12:00:00Z",
+  "updated_at": "2025-10-19T12:00:00Z"
+}
+```
+
+#### Image Storage Structure
+```
+media/
+└── blog_images/
+    └── 2025/
+        └── 10/
+            └── 19/
+                ├── uuid1.jpg
+                ├── uuid2.png
+                └── uuid3.webp
+```
+
+#### Supported Formats
+- **Images**: JPG, JPEG, PNG, GIF, WebP
+- **Auto-naming**: UUID + original extension
+- **Path structure**: `/media/blog_images/YYYY/MM/DD/uuid.ext`
+- **Auto-cleanup**: Images deleted when post is deleted or updated
+
+#### Image Management
+```bash
+# Clean up orphaned images (manual)
+python manage.py cleanup_images
+
+# Dry run (see what would be deleted)
+python manage.py cleanup_images --dry-run
+
+# Auto-cleanup occurs when:
+# - BlogPost is deleted
+# - BlogPost image is updated
+# - New image replaces old one
 ```
 
 ## 📜 API Documentation
