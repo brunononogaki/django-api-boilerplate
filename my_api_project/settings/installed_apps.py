@@ -14,6 +14,7 @@ THIRD_PARTY_APPS = [
     'rest_framework_simplejwt',
     'django_filters',
     'corsheaders',  # For CORS headers
+    'drf_spectacular', # For API Documentation
 ]
 
 LOCAL_APPS = [

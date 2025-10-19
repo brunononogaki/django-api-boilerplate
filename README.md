@@ -184,6 +184,17 @@ django-api-boilerplate/
 
 ## 🧪 Tests
 
+### Development (Local Setup)
+
+Run the complete test suite:
+
+```bash
+# All tests (83 tests)
+python manage.py test -v 2
+```
+
+### Production (Containers)
+
 Run the complete test suite:
 
 ```bash
@@ -231,6 +242,21 @@ GET /api/blogposts/?search=django            # Text search
 GET /api/blogposts/?ordering=-updated_at     # Ordering
 GET /api/blogposts/?page=2                   # Pagination
 ```
+
+## 📜 API Documentation
+
+### Interactive Documentation
+- **Swagger UI**: http://localhost:8000/api/docs/ (interactive API testing)
+- **ReDoc**: http://localhost:8000/api/redoc/ (clean documentation)
+- **OpenAPI Schema**: http://localhost:8000/api/schema/ (raw JSON schema)
+
+### How to Use
+1. **Access Swagger UI**: Navigate to `/api/docs/`
+2. **Generate a Token**: Use the /token route to generate a JWT Token
+3. **Authenticate**: Click "Authorize" button and enter JWT token
+4. **Test Endpoints**: Expand any endpoint and click "Try it out"
+5. **View Examples**: See request/response examples automatically
+
 
 ## 🚢 Production Deployment
 
